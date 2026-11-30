@@ -284,16 +284,58 @@
 
   <!-- ============ ORDER AHEAD ============ -->
   <section id="order">
-    <div class="wrap grid cols-3">
-      <div>
-        <h2>Order ahead for pickup</h2>
-        <p class="lead">[from 10 to 20mins prep time]</p>
+    <div class="wrap">
+      <h2>Your order</h2>
+      <p class="lead">Order ahead and pick it up at the counter. Pay when you collect.</p>
+
+      <div class="order-grid" id="order-area">
+        <div class="card" style="padding:24px">
+          <h3>Items</h3>
+          <p id="cart-empty">Your order is empty. Use "Add to order" on any item above.</p>
+          <ul class="cart-list" id="cart-list"></ul>
+          <div class="totals" id="totals" hidden>
+            <div class="row"><span>Subtotal</span><span id="t-sub"></span></div>
+            <div class="row"><span id="t-tax-label">Tax</span><span id="t-tax"></span></div>
+            <div class="row grand"><strong>Total</strong><span id="t-total"></span></div>
+          </div>
+          <button class="btn ghost small" type="button" id="clear" hidden>Clear order</button>
+        </div>
+
+        <form class="card" id="order-form" style="padding:24px" novalidate>
+          <h3>Pickup details</h3>
+          <div class="field">
+            <label for="f-name">Name for the order</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email (for your order confirmation)</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-warn" placeholder="you@example.com">
+            <p class="warn" id="email-warn" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone (optional)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="f-time">Pickup time</label>
+            <select id="f-time" name="time"></select>
+          </div>
+          <div class="field">
+            <label for="f-note">Notes (optional)</label>
+            <textarea id="f-note" name="note" rows="2" placeholder="Oat milk, extra hot, etc."></textarea>
+          </div>
+          <p class="error" id="form-error" role="alert"></p>
+          <button class="btn" type="submit">Place order</button>
+        </form>
       </div>
-      <div class="card" style="padding:24px">
-        <div class="row"><strong>[Light Roast]</strong><span>[Php270.00]</span></div>
-        <div class="row"><strong>[Medium Roast]</strong><span>[Php300.00]</span></div>
-        <div class="row" style="border-top:1px solid var(--line);padding-top:12px"><strong>Total</strong><strong>[Php570.00]</strong></div>
-        <a class="btn" href="#order">Continue to pickup time</a>
+
+      <div class="confirm" id="confirm" hidden tabindex="-1" role="status">
+        <h3 id="c-title"></h3>
+        <p id="c-meta"></p>
+        <p><strong>Status:</strong> <span id="c-status-text"></span></p>
+        <ul id="c-items"></ul>
+        <p><strong id="c-total"></strong></p>
+        <button class="btn ghost" type="button" id="new-order">Start a new order</button>
       </div>
     </div>
   </section>

@@ -184,33 +184,27 @@
     </div>
   </section>
 
-  <!-- ============ FAVORITES ============ -->
+<!-- ============ FAVORITES ============ -->
   <section id="favorites">
     <div class="wrap">
       <h2>House favorites</h2>
-      <p class="lead">Top picks based on people review</p>
-      <div class="grid cols-4" style="margin-top:32px">
-        <article class="card">
-          <div class="ph" style="height:180px"><img src="assests/images/Matcha.jpg" width="50%" ></div>
-          <div class="row"><strong>[Matcha Latte]</strong><span>[Php180.00]</span></div>
-          
-        </article>
-        <article class="card">
-          <div class="ph" style="height:180px"><span><img src="assests/images/Espresso.jpg" width="100%""></span></div>
-          <div class="row"><strong>[Matcha Latte]</strong><span>[Php180.00]</span></div>
-          
-        </article>
-        <article class="card">
-          <div class="ph" style="height:180px"><span><img src="assests/images/latte1.jpg" width="100%"></span></div>
-          <div class="row"><strong>[Latte]</strong><span>[Php120.00]</span></div>
-         
-        </article>
-        <article class="card">
-          <div class="ph" style="height:180px"><span><img src="assests/images/tiramisu.jpg" width="70%" height="90%"></span></div>
-          <div class="row"><strong>[Tiramisu]</strong><span>[Php180.00]</span></div>
-        
-        </article>
+      <p class="lead">The drinks and bakes people order most.</p>
+      <div class="grid cols-4" id="favs" style="margin-top:32px"></div>
+    </div>
+  </section>
+
+  <!-- ============ FULL MENU ============ -->
+  <section id="menu" class="alt">
+    <div class="wrap">
+      <h2>Menu</h2>
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button role="tab" aria-selected="true" data-tab="coffee">Coffee</button>
+        <button role="tab" aria-selected="false" data-tab="tea">Tea</button>
+        <button role="tab" aria-selected="false" data-tab="food">Food</button>
       </div>
+      <div class="menu-list" id="tab-coffee"></div>
+      <div class="menu-list" id="tab-tea" hidden></div>
+      <div class="menu-list" id="tab-food" hidden></div>
     </div>
   </section>
 

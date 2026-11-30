@@ -184,6 +184,15 @@
     </div>
   </section>
 
+    <!-- ============ FAVORITES ============ -->
+  <section id="favorites">
+    <div class="wrap">
+      <h2>House favorites</h2>
+      <p class="lead">The drinks and bakes people order most.</p>
+      <div class="grid cols-4" id="favs" style="margin-top:32px"></div>
+    </div>
+  </section>
+
   <!-- ============ FULL MENU ============ -->
   <section id="menu" class="alt">
     <div class="wrap">
@@ -193,6 +202,11 @@
         <button role="tab" aria-selected="false" data-tab="tea">Tea</button>
         <button role="tab" aria-selected="false" data-tab="food">Food</button>
       </div>
+      <div class="menu-list" id="tab-coffee"></div>
+      <div class="menu-list" id="tab-tea" hidden></div>
+      <div class="menu-list" id="tab-food" hidden></div>
+    </div>
+  </section>
 
       <div class="menu-list" id="tab-coffee">
         <div class="menu-item"><div class="row"><strong>Butter Coffee</strong><span>Php100.00</span></div><p>Latte-like consistency</p></div>

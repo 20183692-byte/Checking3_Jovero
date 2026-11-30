@@ -36,17 +36,9 @@
   p { margin: 0 0 12px; color: var(--muted); }
   .lead { font-size: 1.1rem; max-width: 52ch; }
 
- /* ---------- Reusable wireframe parts ---------- */
-  .ph {                       /* image placeholder */
-    display: flex; align-items: center; justify-content: center;
-    background:
-      linear-gradient(to top right, transparent calc(50% - 1px), #bbb 50%, transparent calc(50% + 1px)),
-      linear-gradient(to top left,  transparent calc(50% - 1px), #bbb 50%, transparent calc(50% + 1px)),
-      var(--block);
-    border: 1px solid var(--line);
-    color: var(--muted);
-    font-size: .9rem;
-    text-align: center;
+ /* ---------- wireframe parts ---------- */
+
+
   }
   .ph span { background: var(--block); padding: 2px 10px; }
   .btn {
@@ -58,9 +50,9 @@
   }
   .btn.ghost { background: #fff; color: var(--ink); }
   .grid { display: grid; gap: 24px; }
-  .cols-4 { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
-  .cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
-  .cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px; align-items: center; }
+  .cols-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .cols-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .cols-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: center; }
   .card { border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   .row { display: flex; justify-content: space-between; gap: 12px; }
   .row strong { color: var(--ink); }
@@ -69,16 +61,23 @@
   /* ---------- Header ---------- */
   header { border-bottom: 1px solid var(--line); padding: 14px 0; position: sticky; top: 0; background: #fff; z-index: 5; }
   .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-  .logo { width: 140px; height: 44px; }
+  .logo { width: 15%; height: 10%; }
   nav ul { display: flex; flex-wrap: wrap; gap: 24px; list-style: none; margin: 0; padding: 0; }
   nav a { text-decoration: none; padding: 12px 0; display: inline-block; }
   nav a:hover { text-decoration: underline; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 0; }
+  .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); min-height: 560px; }
+  .hero-copy { padding: 72px 24px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; max-width: 560px; margin-left: auto; width: 100%; }
+  .hero-copy .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .hero .ph { border-width: 0 0 0 0px; min-height: 100%; }
 
   /* ---------- Menu ---------- */
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
   .tabs button { min-height: 44px; padding: 0 20px; border: 1px solid var(--ink); background: #fff; font: inherit; cursor: pointer; }
   .tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
-  .menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px 48px; }
+  .menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(100%, 1fr)); gap: 16px 48px; }
   .menu-item { border-bottom: 1px dotted var(--line); padding-bottom: 12px; }
   .menu-item p { margin: 0; font-size: .95rem; }
 
@@ -93,63 +92,11 @@
   form.news label { position: absolute; left: -9999px; }
   form.news input { flex: 1 1 260px; min-height: 48px; padding: 0 14px; border: 1px solid var(--ink); font: inherit; }
 
-  /* ---------- Footer (always visible, like the header) ---------- */
-  html { scroll-padding-top: 90px; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid var(--line); padding: 14px 0; font-size: .9rem; }
-  footer .info { color: var(--muted); }
-  @media (max-width: 760px) {
-    section { padding: 48px 0; }
-    .wrap { padding: 0 16px; }
-    html { scroll-padding-top: 120px; }
-    header { padding: 10px 0 0; }
-    header .nav { gap: 8px 12px; }
-    header .logo { width: 110px; height: 36px; }
-    header .nav > .btn { min-height: 44px; padding: 0 16px; }
-    header nav { order: 3; width: 100%; }
-    nav ul { flex-wrap: nowrap; overflow-x: auto; gap: 20px; scrollbar-width: none; }
-    nav ul::-webkit-scrollbar { display: none; }
-    nav a { white-space: nowrap; }
-    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-    footer { padding: 4px 0 calc(4px + env(safe-area-inset-bottom)); }
-    footer .logo, footer .info { display: none; }
-    footer nav { width: 100%; }
-    .toast { top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); left: 16px; right: 16px; max-width: none; }
-    .qty button { width: 44px; height: 44px; }
-    .btn.small { min-height: 44px; }
-  }
-
-  /* ---------- Order list ---------- */
-  .btn.small { min-height: 40px; padding: 0 16px; font-size: .9rem; margin-top: 4px; align-self: flex-start; }
-  .count { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; margin-left: 10px; padding: 0 6px; background: #fff; color: var(--ink); border-radius: 12px; font-size: .8rem; }
-  .order-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; margin-top: 32px; align-items: start; }
-  .cart-list { list-style: none; margin: 0; padding: 0; }
-  .cart-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px dotted var(--line); }
-  .cart-list .name { font-weight: 700; }
-  .cart-list .line { text-align: right; }
-  .qty { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; }
-  .qty button { width: 40px; height: 40px; border: 1px solid var(--ink); background: #fff; font: inherit; font-size: 1.1rem; cursor: pointer; }
-  .qty .remove { width: auto; padding: 0 12px; margin-left: auto; font-size: .85rem; border-color: var(--line); }
-  .qty output { min-width: 28px; text-align: center; font-weight: 700; }
-  .totals { margin-top: 12px; display: grid; gap: 6px; }
-  .totals .row span { color: var(--muted); }
-  .totals .grand { border-top: 1px solid var(--ink); padding-top: 8px; font-size: 1.15rem; }
-  .totals .grand span { color: var(--ink); font-weight: 700; }
-  .field { display: grid; gap: 6px; margin-bottom: 16px; }
-  .field label { font-weight: 700; font-size: .9rem; }
-  .field input, .field select, .field textarea { min-height: 48px; padding: 10px 12px; border: 1px solid var(--ink); font: inherit; background: #fff; width: 100%; }
-  .error { color: #8a0000; font-weight: 700; min-height: 1.4em; margin: 0 0 12px; }
-  .confirm { border: 2px solid var(--ink); padding: 24px; margin-top: 32px; }
-  .confirm ul { margin: 12px 0; padding-left: 20px; color: var(--muted); }
-  .sr { position: absolute; left: -9999px; }
-  .field input[aria-invalid="true"] { border: 2px solid #8a0000; background: #fff4f4; }
-  .warn { color: #8a0000; font-weight: 700; font-size: .9rem; margin: 0; }
-  .warn::before { content: "\26A0\FE0E  "; }
-  .toast { position: fixed; top: 84px; right: 16px; z-index: 20; max-width: min(380px, calc(100vw - 32px)); display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 2px solid var(--ink); padding: 14px 16px; box-shadow: 6px 6px 0 rgba(0,0,0,.25); }
-  .toast strong { display: block; }
-  .toast p { margin: 2px 0 0; font-size: .9rem; }
-  .toast { cursor: pointer; }
-  .toast button { border: 1px solid var(--ink); background: #fff; min-width: 44px; min-height: 44px; padding: 0 10px; font: inherit; font-weight: 700; cursor: pointer; flex: none; }
+  /* ---------- Footer ---------- */
+  footer { background: var(--ink); color: #ddd; padding: 48px 0 32px; }
+  footer p, footer a { color: #ddd; font-size: .9rem; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .legal { margin-top: 32px; padding-top: 16px; border-top: 1px solid #555; font-size: .8rem; color: #bbb; }
 </style>
 </head>
 <body>
@@ -157,7 +104,7 @@
 <!-- ============ HEADER ============ -->
 <header>
   <div class="wrap nav">
-    <div class="ph logo"><span>[Logo]</span></div>
+    <div class="ph logo"><img src="assests/images/JohnAct1.jpg" height="30%" width="100%" border-radius="360%"></div>
     <nav aria-label="Main">
       <ul>
         <li><a href="#menu">Menu</a></li>
@@ -166,18 +113,54 @@
         <li><a href="#visit">Visit</a></li>
       </ul>
     </nav>
-    <a class="btn" href="#order">Order ahead <span class="count" id="cart-count" aria-label="items in order">0</span></a>
+    <a class="btn" href="#order">Order ahead</a>
   </div>
 </header>
 
 <main>
 
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>About</h1>
+        <p class="lead">Introducing our own style of brewing a new way to experience refreshing moments. Come visit us at our physical store where we offer on-hand brewing.</p>
+        <div class="actions">
+          <a class="btn" href="#order">Order ahead</a>
+          <a class="btn ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <div class="ph"><img src="assests/images/Coffee.jpg" width="100%" height="100%"></div>
+    </div>
+  </section>
+
   <!-- ============ FAVORITES ============ -->
   <section id="favorites">
     <div class="wrap">
       <h2>House favorites</h2>
-      <p class="lead">The drinks and bakes people order most.</p>
-      <div class="grid cols-4" id="favs" style="margin-top:32px"></div>
+      <p class="lead">Top picks based on people review</p>
+      <div class="grid cols-4" style="margin-top:32px">
+        <article class="card">
+          <div class="ph" style="height:180px"><img src="assests/images/Matcha.jpg" width="50%" ></div>
+          <div class="row"><strong>[Matcha Latte]</strong><span>[Php180.00]</span></div>
+          
+        </article>
+        <article class="card">
+          <div class="ph" style="height:180px"><span><img src="assests/images/Espresso.jpg" width="100%""></span></div>
+          <div class="row"><strong>[Matcha Latte]</strong><span>[Php180.00]</span></div>
+          
+        </article>
+        <article class="card">
+          <div class="ph" style="height:180px"><span><img src="assests/images/latte1.jpg" width="100%"></span></div>
+          <div class="row"><strong>[Latte]</strong><span>[Php120.00]</span></div>
+         
+        </article>
+        <article class="card">
+          <div class="ph" style="height:180px"><span><img src="assests/images/tiramisu.jpg" width="70%" height="90%"></span></div>
+          <div class="row"><strong>[Tiramisu]</strong><span>[Php180.00]</span></div>
+        
+        </article>
+      </div>
     </div>
   </section>
 
@@ -190,9 +173,27 @@
         <button role="tab" aria-selected="false" data-tab="tea">Tea</button>
         <button role="tab" aria-selected="false" data-tab="food">Food</button>
       </div>
-      <div class="menu-list" id="tab-coffee"></div>
-      <div class="menu-list" id="tab-tea" hidden></div>
-      <div class="menu-list" id="tab-food" hidden></div>
+
+      <div class="menu-list" id="tab-coffee">
+        <div class="menu-item"><div class="row"><strong>[Butter Coffee]</strong><span>[Php100.00]</span></div><p>[Latte-like consistency]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Americano]</strong><span>[Php120.99]</span></div><p>[Rich aroma espresso]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Latte]</strong><span>[Php120.00]</span></div><p>[A smooth, creamy, and mid beverage that is less intense.]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Cappuccino]</strong><span>[Php130.00]</span></div><p>[A thick,airy foam layer and strong coffee flavor.]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Matcha Latte]</strong><span>[Php180.00]</span></div><p>[A creamy, vibrant green beverage made by wisking finely ground matcha powder with hot water and steamed milk]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Seasonal drink]</strong><span>[Php120.00]</span></div><p>[Short description]</p></div>
+      </div>
+      <div class="menu-list" id="tab-tea" hidden>
+        <div class="menu-item"><div class="row"><strong>[Ice Tea]</strong><span>[Php80.00]</span></div><p>[Sweetened and flavored with lemon or peach]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Red Tea]</strong><span>[Php130.00]</span></div><p>[Naturally sweet, nutty flavor and high antioxidant content]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Summertime Tea]</strong><span>[Php180.00]</span></div><p>[A seasonal summer tea blend or a refreshing Iced tea mix]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Hibiscus Tea]</strong><span>[Php120.00]</span></div><p>[Floral and berry notes ]</p></div>
+      </div>
+      <div class="menu-list" id="tab-food" hidden>
+        <div class="menu-item"><div class="row"><strong>[Churros]</strong><span>[Php100.00]</span></div><p>[A deep-fried sticks of choux pastry dough.]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Clubhouse Sandwich]</strong><span>[Php120.00]</span></div><p>[A three-layer sandwich consist of three slices of bread,sliced poultry,fried bacon strips,lettuce,tomato,mayonnaise]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Tiramisu]</strong><span>[Php180.00]</span></div><p>[Italian Dessert made with coffee-soaked savoiardi with creamy filling made.]</p></div>
+        <div class="menu-item"><div class="row"><strong>[Waffle]</strong><span>[Php100.00]</span></div><p>[Dough-based food cooked between two patterned shaped plates.]</p></div>
+      </div>
     </div>
   </section>
 
@@ -200,20 +201,38 @@
   <section id="beans">
     <div class="wrap">
       <h2>Beans to take home</h2>
-      <p class="lead">Roasted in small batches. Whole bean, 250 g bags.</p>
-      <div class="grid cols-3" id="beans-grid" style="margin-top:32px"></div>
+      <p class="lead">[Our selection of premium beans for your home brewing]</p>
+      <div class="grid cols-3" style="margin-top:32px">
+        <article class="card">
+          <div class="ph" style="height:220px"><span><img src="assests/images/Light.jpg" width="60%"></span></div>
+          <div class="row"><strong>[Arabica]</strong><span>[Php270.00]</span></div>
+          <p>[Asia and Pacific, Light Roast, Fruit and Floral notes may be prominent]</p>
+          <a class="btn ghost" href="#order">Add to order</a>
+        </article>
+        <article class="card">
+          <div class="ph" style="height:220px"><span><img src="assests/images/medium.jpg" width="60%"></span></div>
+          <div class="row"><strong>[Arabica]</strong><span>[Php300.00]</span></div>
+          <p>[Asia Pacific, Medium Roast, Balanced accidity and sweetness]</p>
+          <a class="btn ghost" href="#order">Add to order</a>
+        </article>
+        <article class="card">
+          <div class="ph" style="height:220px"><img src="assests/images/dark.png" width="60%"></span></div>
+          <div class="row"><strong>[Arabica]</strong><span>[Php330.00]</span></div>
+          <p>[Asia and Pacific, Dark Roast, Bitterness can become more prominent, Smoky,toasted or roasted flavor]</p>
+          <a class="btn ghost" href="#order">Add to order</a>
+        </article>
+      </div>
     </div>
   </section>
 
   <!-- ============ STORY ============ -->
   <section id="story" class="alt">
     <div class="wrap grid cols-2">
-      <div class="ph" style="height:380px"><span>[Barista or roastery photo]</span></div>
+      <div class="ph" style="height:180px"><span><img src="assests/images/roastery.jpg" width="50%"></span></div>
       <div>
         <h2>[Our story headline]</h2>
-        <p>[Two or three sentences about who you are, how you source beans, and what guests can expect.]</p>
-        <div class="bar" style="margin:16px 0 8px"></div>
-        <div class="bar" style="width:80%;margin-bottom:24px"></div>
+        <p>[Our beans are sourced from small farms around the world, ensuring the highest quality and sustainability of our product ]</p>
+      
         <a class="btn ghost" href="#story">Read our story</a>
       </div>
     </div>
@@ -221,58 +240,16 @@
 
   <!-- ============ ORDER AHEAD ============ -->
   <section id="order">
-    <div class="wrap">
-      <h2>Your order</h2>
-      <p class="lead">Order ahead and pick it up at the counter. Pay when you collect.</p>
-
-      <div class="order-grid" id="order-area">
-        <div class="card" style="padding:24px">
-          <h3>Items</h3>
-          <p id="cart-empty">Your order is empty. Use "Add to order" on any item above.</p>
-          <ul class="cart-list" id="cart-list"></ul>
-          <div class="totals" id="totals" hidden>
-            <div class="row"><span>Subtotal</span><span id="t-sub"></span></div>
-            <div class="row"><span id="t-tax-label">Tax</span><span id="t-tax"></span></div>
-            <div class="row grand"><strong>Total</strong><span id="t-total"></span></div>
-          </div>
-          <button class="btn ghost small" type="button" id="clear" hidden>Clear order</button>
-        </div>
-
-        <form class="card" id="order-form" style="padding:24px" novalidate>
-          <h3>Pickup details</h3>
-          <div class="field">
-            <label for="f-name">Name for the order</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="f-email">Email (for your order confirmation)</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-warn" placeholder="you@example.com">
-            <p class="warn" id="email-warn" role="alert" hidden></p>
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone (optional)</label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-          </div>
-          <div class="field">
-            <label for="f-time">Pickup time</label>
-            <select id="f-time" name="time"></select>
-          </div>
-          <div class="field">
-            <label for="f-note">Notes (optional)</label>
-            <textarea id="f-note" name="note" rows="2" placeholder="Oat milk, extra hot, etc."></textarea>
-          </div>
-          <p class="error" id="form-error" role="alert"></p>
-          <button class="btn" type="submit">Place order</button>
-        </form>
+    <div class="wrap grid cols-3">
+      <div>
+        <h2>Order ahead for pickup</h2>
+        <p class="lead">[from 10 to 20mins prep time]</p>
       </div>
-
-      <div class="confirm" id="confirm" hidden tabindex="-1" role="status">
-        <h3 id="c-title"></h3>
-        <p id="c-meta"></p>
-        <p><strong>Status:</strong> <span id="c-status-text"></span></p>
-        <ul id="c-items"></ul>
-        <p><strong id="c-total"></strong></p>
-        <button class="btn ghost" type="button" id="new-order">Start a new order</button>
+      <div class="card" style="padding:24px">
+        <div class="row"><strong>[Light Roast]</strong><span>[Php270.00]</span></div>
+        <div class="row"><strong>[Medium Roast]</strong><span>[Php300.00]</span></div>
+        <div class="row" style="border-top:1px solid var(--line);padding-top:12px"><strong>Total</strong><strong>[Php570.00]</strong></div>
+        <a class="btn" href="#order">Continue to pickup time</a>
       </div>
     </div>
   </section>
@@ -280,14 +257,14 @@
   <!-- ============ VISIT ============ -->
   <section id="visit" class="alt">
     <div class="wrap grid cols-2">
-      <div class="ph" style="height:340px"><span>[Embedded map]</span></div>
+      <div class="ph" style="height:340px"><span><img src="assests/images/map.png" width="35%"></span></div>
       <div>
         <h2>Visit us</h2>
-        <p>[Street address, city]</p>
+        <p>[Cainta Rizal]</p>
         <table>
-          <tr><td>Mon–Fri</td><td>[00:00–00:00]</td></tr>
-          <tr><td>Saturday</td><td>[00:00–00:00]</td></tr>
-          <tr><td>Sunday</td><td>[00:00–00:00]</td></tr>
+          <tr><td>Mon–Fri</td><td>[05:00–06:00]</td></tr>
+          <tr><td>Saturday</td><td>[06::00–07:00]</td></tr>
+          <tr><td>Sunday</td><td>[07:00–08:00]</td></tr>
         </table>
         <p style="margin-top:16px">[Wi-Fi, seating, parking, and accessibility notes]</p>
       </div>
@@ -311,316 +288,33 @@
 
 <!-- ============ FOOTER ============ -->
 <footer>
-  <div class="wrap nav">
-    <div class="ph logo"><span>[Logo]</span></div>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="#menu">Menu</a></li>
-        <li><a href="#beans">Beans</a></li>
-        <li><a href="#story">Our story</a></li>
-        <li><a href="#visit">Visit</a></li>
-      </ul>
-    </nav>
-    <span class="info">[Phone] &middot; [Address]</span>
-    <span class="info">&copy; [Year] [Coffee shop name]</span>
+  <div class="wrap">
+    <div class="grid cols-4">
+      <div>
+        <div class="ph logo" style="margin-bottom:12px"><span><img src="assests/images/JohnAct1.jpg" width="105%" border-radius="360%"></span></div>
+        <p>[Follow for more!]</p>
+      </div>
+      <div><h3 style="color:#fff">Explore</h3>
+        <ul><li><a href="#menu">Menu</a></li><li><a href="#beans">Beans</a></li><li><a href="#story">Our story</a></li></ul></div>
+      <div><h3 style="color:#fff">Contact</h3>
+        <ul><li>[+6391-111-1132]</li><li>[Rancafe@gmail.com]</li><li>[Cainta Rizal]</li></ul></div>
+      <div><h3 style="color:#fff">Follow</h3>
+        <ul><li>[Instagram]</li><li>[Facebook]</li><li>[TikTok]</li></ul></div>
+    </div>
+    <div class="legal">© [2026] [Rancafe]. All rights reserved.</div>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden>
-  <div><strong id="toast-title"></strong><p id="toast-text"></p></div>
-  <button type="button" id="toast-close" aria-label="Close notification">Close &times;</button>
-</div>
-<div class="sr" id="live" aria-live="polite"></div>
-
 <script>
-/* ============================================================
-   EDIT HERE: menu data (prices are in cents) and settings
-   ============================================================ */
-const CURRENCY = '$';
-const TAX_RATE = 0.08;          // 8% tax. Set to 0 for none.
-const MAX_QTY  = 20;
-
-const ITEMS = [
-  // cat: coffee | tea | food | beans     fav: true shows in "House favorites"
-  { id:'espresso',  cat:'coffee', name:'Espresso',        price:300,  desc:'Double shot, short and strong.' },
-  { id:'americano', cat:'coffee', name:'Americano',       price:350,  desc:'Espresso with hot water.' },
-  { id:'latte',     cat:'coffee', name:'Latte',           price:450,  desc:'Espresso with steamed milk.', fav:true },
-  { id:'cappuccino',cat:'coffee', name:'Cappuccino',      price:425,  desc:'Equal parts espresso, milk and foam.' },
-  { id:'coldbrew',  cat:'coffee', name:'Cold brew',       price:475,  desc:'Steeped 16 hours, served over ice.', fav:true },
-  { id:'maple',     cat:'coffee', name:'Maple latte',     price:525,  desc:'Seasonal. Latte with maple syrup.', fav:true },
-  { id:'matcha',    cat:'tea',    name:'Matcha latte',    price:500,  desc:'Ceremonial matcha with milk.' },
-  { id:'chai',      cat:'tea',    name:'Chai',            price:450,  desc:'Spiced black tea with steamed milk.' },
-  { id:'greentea',  cat:'tea',    name:'Green tea',       price:350,  desc:'Loose leaf, served by the pot.' },
-  { id:'croissant', cat:'food',   name:'Butter croissant',price:375,  desc:'Baked every morning.', fav:true },
-  { id:'sandwich',  cat:'food',   name:'Ham and cheese toastie', price:850, desc:'On sourdough with mustard.' },
-  { id:'cake',      cat:'food',   name:'Carrot cake',     price:500,  desc:'With cream cheese frosting.' },
-  { id:'house',     cat:'beans',  name:'House blend',     price:1600, desc:'Chocolate and caramel. Medium roast.' },
-  { id:'ethiopia',  cat:'beans',  name:'Ethiopia Guji',   price:1900, desc:'Berry and jasmine. Light roast.' },
-  { id:'decaf',     cat:'beans',  name:'Decaf blend',     price:1700, desc:'Cocoa and almond. Medium roast.' }
-];
-const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
-
-/* ============================================================
-   Helpers
-   ============================================================ */
-const $ = id => document.getElementById(id);
-const money = cents => CURRENCY + (cents / 100).toFixed(2);
-
-let cart = {};   // { itemId: quantity }
-try { cart = JSON.parse(localStorage.getItem('coffee-cart')) || {}; } catch (e) {}
-Object.keys(cart).forEach(id => { if (!byId[id]) delete cart[id]; });
-const save = () => { try { localStorage.setItem('coffee-cart', JSON.stringify(cart)); } catch (e) {} };
-
-/* ============================================================
-   Render the menu from data
-   ============================================================ */
-const addBtn = i => `<button class="btn ghost small" type="button" data-add="${i.id}">Add to order</button>`;
-
-const menuRow = i => `
-  <div class="menu-item">
-    <div class="row"><strong>${i.name}</strong><span>${money(i.price)}</span></div>
-    <p>${i.desc}</p>${addBtn(i)}
-  </div>`;
-
-const card = (i, h) => `
-  <article class="card">
-    <div class="ph" style="height:${h}px"><span>[${i.name} photo]</span></div>
-    <div class="row"><strong>${i.name}</strong><span>${money(i.price)}</span></div>
-    <p>${i.desc}</p>${addBtn(i)}
-  </article>`;
-
-$('favs').innerHTML = ITEMS.filter(i => i.fav).map(i => card(i, 180)).join('');
-$('beans-grid').innerHTML = ITEMS.filter(i => i.cat === 'beans').map(i => card(i, 220)).join('');
-['coffee', 'tea', 'food'].forEach(c => {
-  $('tab-' + c).innerHTML = ITEMS.filter(i => i.cat === c).map(menuRow).join('');
-});
-
-/* Menu tabs */
-const tabs = document.querySelectorAll('.tabs button');
-const panels = document.querySelectorAll('.menu-list');
-tabs.forEach(tab => tab.addEventListener('click', () => {
-  tabs.forEach(t => t.setAttribute('aria-selected', t === tab));
-  panels.forEach(p => p.hidden = p.id !== 'tab-' + tab.dataset.tab);
-}));
-
-/* ============================================================
-   Pickup times: next 8 quarter-hour slots
-   ============================================================ */
-(function fillTimes() {
-  const sel = $('f-time');
-  const t = new Date(Date.now() + 10 * 60000);
-  t.setMinutes(Math.ceil(t.getMinutes() / 15) * 15, 0, 0);
-  sel.innerHTML = '<option value="As soon as possible">As soon as possible (about 10 minutes)</option>';
-  for (let n = 0; n < 8; n++) {
-    const label = t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    sel.innerHTML += `<option value="${label}">${label}</option>`;
-    t.setTime(t.getTime() + 15 * 60000);
-  }
-})();
-
-/* ============================================================
-   Cart
-   ============================================================ */
-function totals() {
-  const sub = Object.entries(cart).reduce((s, [id, q]) => s + byId[id].price * q, 0);
-  const tax = Math.round(sub * TAX_RATE);
-  return { sub, tax, total: sub + tax };
-}
-const countItems = () => Object.values(cart).reduce((a, b) => a + b, 0);
-
-function renderCart() {
-  const ids = Object.keys(cart);
-  const empty = ids.length === 0;
-  $('cart-empty').hidden = !empty;
-  $('totals').hidden = empty;
-  $('clear').hidden = empty;
-  $('cart-count').textContent = countItems();
-
-  $('cart-list').innerHTML = ids.map(id => {
-    const i = byId[id], q = cart[id];
-    return `
-    <li>
-      <span class="name">${i.name}</span>
-      <span class="line">${money(i.price * q)}</span>
-      <div class="qty">
-        <button type="button" data-act="dec" data-id="${id}" aria-label="Remove one ${i.name}">&minus;</button>
-        <output aria-label="Quantity of ${i.name}">${q}</output>
-        <button type="button" data-act="inc" data-id="${id}" aria-label="Add one ${i.name}">+</button>
-        <button type="button" class="remove" data-act="del" data-id="${id}" aria-label="Remove ${i.name} from order">Remove</button>
-      </div>
-    </li>`;
-  }).join('');
-
-  const t = totals();
-  $('t-sub').textContent = money(t.sub);
-  $('t-tax-label').textContent = TAX_RATE ? `Tax (${Math.round(TAX_RATE * 100)}%)` : 'Tax';
-  $('t-tax').textContent = money(t.tax);
-  $('t-total').textContent = money(t.total);
-  save();
-}
-
-function announce(msg) { $('live').textContent = ''; setTimeout(() => $('live').textContent = msg, 30); }
-
-document.addEventListener('click', e => {
-  const add = e.target.closest('[data-add]');
-  if (add) {
-    const id = add.dataset.add;
-    cart[id] = Math.min((cart[id] || 0) + 1, MAX_QTY);
-    renderCart();
-    announce(`${byId[id].name} added. ${countItems()} items in your order.`);
-    const old = add.textContent;
-    add.textContent = 'Added';
-    setTimeout(() => add.textContent = old, 900);
-    return;
-  }
-  const act = e.target.closest('[data-act]');
-  if (act) {
-    const id = act.dataset.id;
-    if (act.dataset.act === 'inc') cart[id] = Math.min(cart[id] + 1, MAX_QTY);
-    if (act.dataset.act === 'dec') { cart[id]--; if (cart[id] < 1) delete cart[id]; }
-    if (act.dataset.act === 'del') delete cart[id];
-    renderCart();
-  }
-});
-
-$('clear').addEventListener('click', () => { cart = {}; renderCart(); });
-
-/* ============================================================
-   Email validation
-   ============================================================ */
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const DOMAIN_TYPOS = {
-  'gmial.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gmail.con':'gmail.com','gmail.co':'gmail.com','gmal.com':'gmail.com',
-  'yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahoo.con':'yahoo.com',
-  'hotmial.com':'hotmail.com','hotmail.con':'hotmail.com','outlok.com':'outlook.com','outlook.con':'outlook.com','icloud.con':'icloud.com'
-};
-
-/* Returns { msg, fix } where msg is '' when the email is fine. */
-function emailProblem(v) {
-  if (/\s/.test(v)) return { msg: 'An email cannot contain spaces.' };
-  if (!v.includes('@')) return { msg: 'Incomplete email: it is missing the "@" sign (for example name@gmail.com).' };
-  if (v.split('@').length > 2) return { msg: 'An email can only have one "@" sign.' };
-  const [local, domain] = v.split('@');
-  if (!local) return { msg: 'Incomplete email: add your name before the "@" (for example name@gmail.com).' };
-  if (!domain) return { msg: 'Incomplete email: add the domain after the "@" (for example gmail.com).' };
-  if (!domain.includes('.')) return { msg: 'Incomplete email: the domain needs an ending such as ".com" (for example name@gmail.com).' };
-  if (domain.startsWith('.') || domain.endsWith('.') || domain.includes('..') || local.startsWith('.') || local.endsWith('.'))
-    return { msg: 'Check the dots in this email. They cannot be at the start, at the end, or doubled.' };
-  if (!EMAIL_RE.test(v)) return { msg: 'The ending after the last dot is too short. Check the email, for example name@gmail.com.' };
-  const fixDomain = DOMAIN_TYPOS[domain.toLowerCase()];
-  if (fixDomain) return { msg: 'Did you mean ' + local + '@' + fixDomain + '?', fix: local + '@' + fixDomain };
-  return { msg: '' };
-}
-
-function checkEmail(showEmptyWarning) {
-  const input = $('f-email'), warn = $('email-warn');
-  const v = input.value.trim();
-  let p = { msg: '' };
-  if (!v) { if (showEmptyWarning) p = { msg: 'Enter your email address.' }; }
-  else p = emailProblem(v);
-
-  input.setAttribute('aria-invalid', p.msg ? 'true' : 'false');
-  warn.textContent = p.msg;
-  if (p.fix) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn ghost small';
-    b.style.cssText = 'display:block;margin-top:8px';
-    b.textContent = 'Use ' + p.fix;
-    b.addEventListener('click', () => { input.value = p.fix; checkEmail(false); input.focus(); });
-    warn.appendChild(b);
-  }
-  warn.hidden = !p.msg;
-  return !p.msg && !!v;
-}
-$('f-email').addEventListener('blur', () => { if ($('f-email').value.trim()) checkEmail(false); });
-$('f-email').addEventListener('input', () => { if ($('f-email').getAttribute('aria-invalid') === 'true') checkEmail(false); });
-
-/* ============================================================
-   Notification (toast)
-   ============================================================ */
-let toastTimer;
-function systemNotify(title, body) {
-  try {
-    if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body });
-  } catch (e) { /* ignore: the on-page toast still shows */ }
-}
-function notify(title, text, system) {
-  if (system) systemNotify(title, text);
-  $('toast-title').textContent = title;
-  $('toast-text').textContent = text;
-  $('toast').hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('toast').hidden = true, 7000);
-}
-const closeToast = () => { clearTimeout(toastTimer); $('toast').hidden = true; };
-$('toast-close').addEventListener('click', e => { e.stopPropagation(); closeToast(); });
-$('toast').addEventListener('click', closeToast);                 // tap anywhere on it to dismiss
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeToast(); });  // Esc key
-
-/* ============================================================
-   Order status updates (demo timing: change the delays below)
-   ============================================================ */
-const STATUS_STEPS = [
-  { after: 6000,  label: 'Being prepared',   msg: 'Your order is now being prepared.' },
-  { after: 16000, label: 'Ready for pickup', msg: 'Your order is ready. Come to the counter.' }
-];
-let statusTimers = [];
-function stopStatus() { statusTimers.forEach(clearTimeout); statusTimers = []; }
-function startStatus(orderNo) {
-  stopStatus();
-  $('c-status-text').textContent = 'Order received';
-  STATUS_STEPS.forEach(st => statusTimers.push(setTimeout(() => {
-    $('c-status-text').textContent = st.label;
-    notify(`Order ${orderNo}: ${st.label}`, st.msg, true);
-  }, st.after)));
-}
-
-/* ============================================================
-   Place order
-   ============================================================ */
-$('order-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const err = $('form-error');
-  const name = $('f-name').value.trim();
-  if (countItems() === 0) { err.textContent = 'Add at least one item to your order.'; return; }
-  const emailOk = checkEmail(true);
-  if (!name) { err.textContent = 'Enter a name so we can call it out at pickup.'; $('f-name').focus(); return; }
-  if (!emailOk) { err.textContent = 'Fix the email address before placing your order.'; $('f-email').focus(); return; }
-  err.textContent = '';
-
-  const t = totals();
-  const orderNo = 'C' + String(Math.floor(100 + Math.random() * 900));
-  $('c-title').textContent = `Thanks, ${name}. Order ${orderNo} is placed.`;
-  const email = $('f-email').value.trim();
-  $('c-meta').textContent = `Pickup: ${$('f-time').value}. Pay at the counter. Contact: ${email}.` +
-    ($('f-note').value.trim() ? ` Note: ${$('f-note').value.trim()}` : '');
-  $('c-items').innerHTML = Object.entries(cart)
-    .map(([id, q]) => `<li>${q} × ${byId[id].name}</li>`).join('');
-  $('c-total').textContent = `Total due at pickup: ${money(t.total)}`;
-
-  /* To send orders to a real backend, POST { name, email, phone, time, note, cart } here. */
-  try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
-  notify(`Order ${orderNo} placed`, `Thanks, ${name}. Pickup: ${$('f-time').value}. Total ${money(t.total)}.`, true);
-  startStatus(orderNo);
-
-  cart = {}; renderCart();
-  $('order-area').hidden = true;
-  $('confirm').hidden = false;
-  $('confirm').focus();
-});
-
-$('new-order').addEventListener('click', () => {
-  stopStatus();
-  $('order-form').reset();
-  $('f-email').setAttribute('aria-invalid', 'false');
-  $('email-warn').hidden = true;
-  $('confirm').hidden = true;
-  $('order-area').hidden = false;
-  document.getElementById('menu').scrollIntoView();
-});
-
-renderCart();
+  // Simple menu tabs
+  const tabs = document.querySelectorAll('.tabs button');
+  const panels = document.querySelectorAll('.menu-list');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', t === tab));
+      panels.forEach(p => p.hidden = p.id !== 'tab-' + tab.dataset.tab);
+    });
+  });
 </script>
 </body>
 </html>

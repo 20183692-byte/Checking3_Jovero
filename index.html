@@ -4,44 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RanCafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Lora:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
-  :root { --ink:#222; --muted:#555; --line:#aaa; --soft:#f1f1f1; --max:1120px; }
-  body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
+  :root { --ink:#3b2a1a; --muted:#5c4630; --line:#8b6b4a; --soft:#e9d0a8; --cream:#fbf3e4; --paper:burlywood; --max:1120px; }
+  body { margin:0; font-family:'Lora',Georgia,'Times New Roman',serif; color:var(--ink); background:burlywood; line-height:1.5; }
   a { color:inherit; }
   a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #000; outline-offset:2px; }
   html { scroll-padding-top:90px; scroll-behavior:smooth; }
   .wrap { max-width:var(--max); margin:0 auto; padding:0 24px; }
   section { padding:72px 0; border-bottom:1px dashed var(--line); }
-  h1,h2,h3 { margin:0 0 12px; line-height:1.15; }
-  h1 { font-size:clamp(2.2rem,5vw,3.5rem); }
-  h2 { font-size:2rem; }
-  h3 { font-size:1.15rem; }
+  h1,h2,h3 { margin:0 0 12px; line-height:1.15; font-family:'Caveat Brush','Comic Sans MS',cursive; font-weight:400; letter-spacing:.03em; }
+  h2 { border-bottom:3px dashed var(--line); padding-bottom:8px; display:inline-block; }
+  .hero h1 { border:0; }
+  h1 { font-size:clamp(3rem,7vw,4.5rem); }
+  h2 { font-size:2.6rem; }
+  h3 { font-size:1.5rem; }
   p { margin:0 0 12px; color:var(--muted); }
   .lead { font-size:1.1rem; max-width:52ch; }
 
   /* Image boxes (no border) */
-  .ph { overflow:hidden; background:var(--soft); }
+  .ph { border-radius:12px; overflow:hidden; background:var(--soft); }
+  .ph img { filter:sepia(.25) contrast(1.05); }
   .ph img { display:block; width:100%; height:100%; object-fit:cover; }
 
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 28px; border:2px solid var(--ink); background:var(--ink); color:#fff; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
-  .btn.ghost { background:#fff; color:var(--ink); }
+  .btn { letter-spacing:.02em; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 28px; border:2px solid var(--ink); background:var(--ink); color:#fff; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+  .btn.ghost { background:var(--cream); color:var(--ink); }
   .btn.small { min-height:40px; padding:0 16px; font-size:.9rem; align-self:flex-start; }
   .grid { display:grid; gap:24px; }
   .cols-4 { grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); }
   .cols-3 { grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); }
   .cols-2 { grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:48px; align-items:center; }
-  .card { border:1px solid var(--line); padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .card { background:var(--cream); border:2px dashed var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
   .row { display:flex; justify-content:space-between; gap:12px; }
   .row strong { color:var(--ink); }
 
-  header { border-bottom:1px solid var(--line); padding:14px 0; position:sticky; top:0; background:#fff; z-index:5; }
+  header { border-bottom:3px double var(--line); padding:14px 0; position:sticky; top:0; background:burlywood; z-index:5; }
   .nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
   .logo { width:120px; height:48px; }
   nav ul { display:flex; flex-wrap:wrap; gap:24px; list-style:none; margin:0; padding:0; }
   nav a { text-decoration:none; padding:12px 0; display:inline-block; }
   nav a:hover { text-decoration:underline; }
-  .count { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; margin-left:10px; padding:0 6px; background:#fff; color:var(--ink); border-radius:12px; font-size:.8rem; }
+  .count { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; margin-left:10px; padding:0 6px; background:var(--cream); color:var(--ink); border-radius:12px; font-size:.8rem; }
 
   .hero { padding:0; }
   .hero-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); min-height:520px; }
@@ -51,20 +57,20 @@
   .hero .ph img { position:absolute; inset:0; }
 
   .tabs { display:flex; flex-wrap:wrap; gap:8px; margin:24px 0; }
-  .tabs button { min-height:44px; padding:0 20px; border:1px solid var(--ink); background:#fff; font:inherit; cursor:pointer; }
+  .tabs button { border-radius:10px; min-height:44px; padding:0 20px; border:1px solid var(--ink); background:var(--cream); font:inherit; cursor:pointer; }
   .tabs button[aria-selected="true"] { background:var(--ink); color:#fff; }
   .menu-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px 48px; }
   .menu-item { border-bottom:1px dotted var(--line); padding-bottom:12px; display:flex; flex-direction:column; gap:6px; }
   .menu-item p { margin:0; font-size:.95rem; }
 
-  .alt { background:var(--soft); }
+  .alt { background:#e6c797; }
   table { border-collapse:collapse; width:100%; max-width:360px; }
   td { padding:8px 0; border-bottom:1px dotted var(--line); color:var(--muted); }
   td:last-child { text-align:right; color:var(--ink); }
 
   form.news { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
   form.news label, .sr { position:absolute; left:-9999px; }
-  input[type=text], form.news input { flex:1 1 260px; min-height:48px; padding:0 14px; border:1px solid var(--ink); font:inherit; width:100%; }
+  input[type=text], form.news input { flex:1 1 260px; min-height:48px; padding:0 14px; border:1px solid var(--ink); font:inherit; width:100%; background:var(--cream); }
 
   /* Order cart */
   .order-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:32px; margin-top:32px; align-items:start; }
@@ -72,12 +78,12 @@
   .cart-list li { display:grid; grid-template-columns:1fr auto; gap:4px 12px; padding:12px 0; border-bottom:1px dotted var(--line); }
   .cart-list .name { font-weight:700; }
   .qty { display:flex; align-items:center; gap:8px; grid-column:1/-1; }
-  .qty button { width:40px; height:40px; border:1px solid var(--ink); background:#fff; font:inherit; font-size:1.1rem; cursor:pointer; }
+  .qty button { width:40px; height:40px; border:1px solid var(--ink); background:var(--cream); font:inherit; font-size:1.1rem; cursor:pointer; }
   .qty .remove { width:auto; padding:0 12px; margin-left:auto; font-size:.85rem; border-color:var(--line); }
   .qty output { min-width:28px; text-align:center; font-weight:700; }
   .grand { border-top:1px solid var(--ink); padding-top:8px; font-size:1.15rem; margin-top:8px; }
   .error { color:#8a0000; font-weight:700; min-height:1.4em; margin:0; }
-  .confirm { border:2px solid var(--ink); padding:24px; margin-top:32px; }
+  .confirm { border-radius:14px; background:var(--cream); border:3px dashed var(--ink); padding:24px; margin-top:32px; }
 
  /* ---------- Footer (always visible, like the header) ---------- */
   html { scroll-padding-top: 90px; }
@@ -260,10 +266,7 @@
       <div><h3>Contact</h3>
         <ul><li>+6391-111-1133</li><li>Rancafe@gmail.com</li><li>Cainta Rizal</li></ul></div>
       <div><h3>Follow</h3>
-        <ul><li><a href="https://instagram.com/">Instagram</li></a>
-         <li><a href="https://www.facebook.com/">Facebook</li></a>
-         <li><a href="https://www.tiktok.com/">TikTok</li></ul></a>
-      </div>
+        <ul><li>Instagram</li><li>Facebook</li><li>TikTok</li></ul></div>
     </div>
     <div class="legal">© 2026 Rancafe. All rights reserved.</div>
   </div>
@@ -288,7 +291,7 @@ const ITEMS = [
   { id:'tiramisu', cat:'food', name:'Tiramisu', price:180, desc:'Italian dessert made with coffee-soaked savoiardi and a creamy filling.', fav:true, img:'tiramisu.jpg' },
   { id:'waffle',   cat:'food', name:'Waffle', price:100, desc:'Dough-based food cooked between two patterned plates.' },
   { id:'light',    cat:'beans', name:'Arabica Light', price:270, desc:'Asia and Pacific, Light Roast, Fruit and Floral notes may be prominent', img:'Light.jpg' },
-  { id:'medium',   cat:'beans', name:'Gloria Arabica Medium', price:300, desc:'Asia Pacific, Medium Roast, Balanced acidity and sweetness', img:'medium.jpg' },
+  { id:'medium',   cat:'beans', name:'Arabica Medium', price:300, desc:'Asia Pacific, Medium Roast, Balanced acidity and sweetness', img:'medium.jpg' },
   { id:'dark',     cat:'beans', name:'Paulig Arabica Dark', price:330, desc:'Asia and Pacific, Dark Roast, Bitterness can become more prominent, Smoky, toasted or roasted flavor', img:'dark.png' }
 ];
 const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));

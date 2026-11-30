@@ -116,6 +116,37 @@
     .toast { top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); left: 16px; right: 16px; max-width: none; }
     .qty button { width: 44px; height: 44px; }
     .btn.small { min-height: 44px; }
+     /* ---------- Order list ---------- */
+  .btn.small { min-height: 40px; padding: 0 16px; font-size: .9rem; margin-top: 4px; align-self: flex-start; }
+  .count { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; margin-left: 10px; padding: 0 6px; background: #fff; color: var(--ink); border-radius: 12px; font-size: .8rem; }
+  .order-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; margin-top: 32px; align-items: start; }
+  .cart-list { list-style: none; margin: 0; padding: 0; }
+  .cart-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px dotted var(--line); }
+  .cart-list .name { font-weight: 700; }
+  .cart-list .line { text-align: right; }
+  .qty { display: flex; align-items: center; gap: 8px; grid-column: 1 / -1; }
+  .qty button { width: 40px; height: 40px; border: 1px solid var(--ink); background: #fff; font: inherit; font-size: 1.1rem; cursor: pointer; }
+  .qty .remove { width: auto; padding: 0 12px; margin-left: auto; font-size: .85rem; border-color: var(--line); }
+  .qty output { min-width: 28px; text-align: center; font-weight: 700; }
+  .totals { margin-top: 12px; display: grid; gap: 6px; }
+  .totals .row span { color: var(--muted); }
+  .totals .grand { border-top: 1px solid var(--ink); padding-top: 8px; font-size: 1.15rem; }
+  .totals .grand span { color: var(--ink); font-weight: 700; }
+  .field { display: grid; gap: 6px; margin-bottom: 16px; }
+  .field label { font-weight: 700; font-size: .9rem; }
+  .field input, .field select, .field textarea { min-height: 48px; padding: 10px 12px; border: 1px solid var(--ink); font: inherit; background: #fff; width: 100%; }
+  .error { color: #8a0000; font-weight: 700; min-height: 1.4em; margin: 0 0 12px; }
+  .confirm { border: 2px solid var(--ink); padding: 24px; margin-top: 32px; }
+  .confirm ul { margin: 12px 0; padding-left: 20px; color: var(--muted); }
+  .sr { position: absolute; left: -9999px; }
+  .field input[aria-invalid="true"] { border: 2px solid #8a0000; background: #fff4f4; }
+  .warn { color: #8a0000; font-weight: 700; font-size: .9rem; margin: 0; }
+  .warn::before { content: "\26A0\FE0E  "; }
+  .toast { position: fixed; top: 84px; right: 16px; z-index: 20; max-width: min(380px, calc(100vw - 32px)); display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 2px solid var(--ink); padding: 14px 16px; box-shadow: 6px 6px 0 rgba(0,0,0,.25); }
+  .toast strong { display: block; }
+  .toast p { margin: 2px 0 0; font-size: .9rem; }
+  .toast { cursor: pointer; }
+  .toast button { border: 1px solid var(--ink); background: #fff; min-width: 44px; min-height: 44px; padding: 0 10px; font: inherit; font-weight: 700; cursor: pointer; flex: none; }
 </style>
 </head>
 <body>

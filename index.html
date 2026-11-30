@@ -45,8 +45,9 @@
   .nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
   .logo { width:120px; height:48px; }
   nav ul { display:flex; flex-wrap:wrap; gap:24px; list-style:none; margin:0; padding:0; }
-  nav a { text-decoration:none; padding:12px 0; display:inline-block; }
-  nav a:hover { text-decoration:underline; }
+  nav a { font-family:'Caveat Brush','Comic Sans MS',cursive; font-size:1.6rem; letter-spacing:.04em; text-decoration:none; padding:8px 4px; display:inline-block; border-bottom:3px solid transparent; transition:border-color .2s, transform .2s; }
+  nav a:hover, nav a:focus-visible { border-bottom:3px dashed var(--ink); transform:translateY(-2px); }
+  header .btn { font-family:'Caveat Brush','Comic Sans MS',cursive; font-weight:400; font-size:1.4rem; letter-spacing:.04em; }
   .count { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; margin-left:10px; padding:0 6px; background:var(--cream); color:var(--ink); border-radius:12px; font-size:.8rem; }
 
   .hero { padding:0; }
@@ -81,34 +82,20 @@
   .qty button { width:40px; height:40px; border:1px solid var(--ink); background:var(--cream); font:inherit; font-size:1.1rem; cursor:pointer; }
   .qty .remove { width:auto; padding:0 12px; margin-left:auto; font-size:.85rem; border-color:var(--line); }
   .qty output { min-width:28px; text-align:center; font-weight:700; }
+  #order-form { padding:14px; gap:8px; max-width:300px; font-size:.9rem; }
+  #order-form h3 { font-size:1.25rem; margin:0; }
+  #order-form input { min-height:38px; }
+  #order-form .btn { min-height:40px; padding:0 18px; }
+  #order-form .error { min-height:1.2em; font-size:.85rem; }
   .grand { border-top:1px solid var(--ink); padding-top:8px; font-size:1.15rem; margin-top:8px; }
   .error { color:#8a0000; font-weight:700; min-height:1.4em; margin:0; }
   .confirm { border-radius:14px; background:var(--cream); border:3px dashed var(--ink); padding:24px; margin-top:32px; }
 
- /* ---------- Footer (always visible, like the header) ---------- */
-  html { scroll-padding-top: 90px; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: #fff; border-top: 1px solid var(--line); padding: 14px 0; font-size: .9rem; }
-  footer .info { color: var(--muted); }
-  @media (max-width: 760px) {
-    section { padding: 48px 0; }
-    .wrap { padding: 0 16px; }
-    html { scroll-padding-top: 120px; }
-    header { padding: 10px 0 0; }
-    header .nav { gap: 8px 12px; }
-    header .logo { width: 110px; height: 36px; }
-    header .nav > .btn { min-height: 44px; padding: 0 16px; }
-    header nav { order: 3; width: 100%; }
-    nav ul { flex-wrap: nowrap; overflow-x: auto; gap: 20px; scrollbar-width: none; }
-    nav ul::-webkit-scrollbar { display: none; }
-    nav a { white-space: nowrap; }
-    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-    footer { padding: 4px 0 calc(4px + env(safe-area-inset-bottom)); }
-    footer .logo, footer .info { display: none; }
-    footer nav { width: 100%; }
-    .toast { top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); left: 16px; right: 16px; max-width: none; }
-    .qty button { width: 44px; height: 44px; }
-    .btn.small { min-height: 44px; }
+  /* Footer: always visible, like the header */
+  body { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+  footer { position:fixed; left:0; right:0; bottom:0; z-index:5; background:#000; color:#fff; border-top:3px double #fff; padding:12px 0; font-size:.9rem; }
+  footer .info { color:#fff; }
+  footer .logo { width:48px; height:48px; border-radius:50%; }
 
   @media (max-width:760px) {
     section { padding:48px 0; }
@@ -117,7 +104,11 @@
     header nav { order:3; width:100%; }
     nav ul { flex-wrap:nowrap; overflow-x:auto; gap:20px; scrollbar-width:none; }
     nav a { white-space:nowrap; }
+    nav a { font-size:1.4rem; }
     .btn.small, .qty button { min-height:44px; }
+    body { padding-bottom:calc(64px + env(safe-area-inset-bottom)); }
+    footer { padding:8px 0 calc(8px + env(safe-area-inset-bottom)); }
+    footer .hide-sm { display:none; }
   }
 </style>
 </head>
@@ -209,7 +200,7 @@
           </div>
           <button class="btn ghost small" type="button" id="clear" hidden>Clear order</button>
         </div>
-        <form class="card" id="order-form" style="padding:24px" novalidate>
+        <form class="card" id="order-form" novalidate>
           <h3>Pickup details</h3>
           <label for="f-name"><strong>Name for the order</strong></label>
           <input id="f-name" type="text" autocomplete="name">
@@ -257,18 +248,11 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="grid cols-3">
-      <div>
-        <div class="ph logo"><img src="assests/images/JohnAct1.jpg" alt="RanCafe"></div>
-        <p>Follow for more!</p>
-      </div>
-      <div><h3>Contact</h3>
-        <ul><li>+6391-111-1133</li><li>Rancafe@gmail.com</li><li>Cainta Rizal</li></ul></div>
-      <div><h3>Follow</h3>
-        <ul><li>Instagram</li><li>Facebook</li><li>TikTok</li></ul></div>
-    </div>
-    <div class="legal">© 2026 Rancafe. All rights reserved.</div>
+  <div class="wrap nav">
+    <div class="ph logo"><img src="assests/images/JohnAct1.jpg" alt="RanCafe"></div>
+    <span class="info">+6391-111-1133 &middot; Rancafe@gmail.com &middot; Cainta Rizal</span>
+    <span class="info hide-sm">Instagram &middot; Facebook &middot; TikTok</span>
+    <span class="info">&copy; 2026 Rancafe</span>
   </div>
 </footer>
 

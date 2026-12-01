@@ -11,5 +11,5 @@ Errors buttons ain't responsive no inputs when you try to add something.
 Fixing the UI for more functional and better experience for the user
 Update 4
 From Update 1-3 after site undergo fixing site is fully funtional as intended as it should be.
-also added some more tabs so it would clear how this site functions
+also added some more tabs so it would be clear how site functions
 
